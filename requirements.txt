@@ -1,2 +1,4 @@
 pytest-infrahouse ~= 0.10, >= 0.10.1
 infrahouse-core ~= 0.17, >= 0.17.2
+# make lint
+black ~= 26.3, >= 26.3.1
