@@ -136,6 +136,8 @@ make lint
 make format
 ```
 
+<!-- BEGIN_TF_DOCS -->
+
 ## Requirements
 
 | Name | Version |
@@ -175,3 +177,4 @@ No modules.
 | Name | Description |
 |------|-------------|
 | <a name="output_policy_json"></a> [policy\_json](#output\_policy\_json) | JSON document with a admin/writer/reader secret policy. |
+<!-- END_TF_DOCS -->
