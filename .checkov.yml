@@ -1,0 +1,31 @@
+# Checkov configuration: the managed Checkov Scan workflow (github-control's checkov.yml) runs
+# `checkov -d . --config-file .checkov.yml`, which fails without this file.
+
+framework:
+  - terraform
+
+skip-path:
+  - test_data
+  - examples
+
+skip-check:
+  # CKV_TF_1: Module sources use version pins from the private registry (registry.infrahouse.com), not commit
+  # hashes. InfraHouse standard: exact version pins, updated by Renovate in individual, reviewed PRs.
+  - CKV_TF_1
+
+  # The module's one document, aws_iam_policy_document.permission-policy, is a secret's resource-based policy: the
+  # caller attaches it to one Secrets Manager secret (aws_secretsmanager_secret_policy). These four checks are written
+  # for identity policies, where "*" in Resource means every resource in the account. In a secret's resource policy,
+  # it means the secret the policy is attached to, and nothing else.
+  # CKV_AWS_1 and CKV_AWS_49: the admins get every action on that secret, by design (the admins input: "all
+  # permissions of the secret"). terraform-aws-secret's .checkov.yml skips both for the same reason.
+  - CKV_AWS_1
+  - CKV_AWS_49
+  # CKV_AWS_109 and CKV_AWS_111: the writers' write actions and the admins' permission management apply to that one
+  # secret. Deny statements take the admin, permission-management and tagging actions away from the writers, and
+  # every action from any principal that isn't the caller's role, an admin, a writer or a reader.
+  - CKV_AWS_109
+  - CKV_AWS_111
+
+compact: true
+quiet: false
